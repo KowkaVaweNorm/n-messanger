@@ -1,0 +1,42 @@
+$height_block: 80px;
+.chat_preview {
+    --back-color: var(--color-accent-25);
+    height: $height_block;
+    padding-left: 10px;
+    padding-right: 10px;
+    background-color: var(--back-color);
+    &:hover {
+        --back-color: var(--color-accent-100);
+        cursor: pointer;
+    }
+
+    &:active, &.active {
+        --back-color: var(--color-accent-200);
+        cursor: pointer;
+    }
+    .wrapper_img {
+        position: relative;
+        min-width: $height_block * 0.8;
+        min-height: $height_block * 0.8;
+        .img {
+            border-radius: 50%;
+        }
+        &.has_indicator::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            width: 12px;
+            height: 12px;
+            background-color: var(--color-warning-300);
+            border-radius: 50%; // Делаем круглым
+            outline: 3px solid var(--back-color); // Вместо outline, чтобы не ломать поток
+            transform: translate(30%, -30%); // Сдвигаем, чтобы было видно на углу
+            z-index: 2; // Поверх картинки
+        }
+    }
+
+    .right_block{
+        overflow: auto;
+    }
+}
