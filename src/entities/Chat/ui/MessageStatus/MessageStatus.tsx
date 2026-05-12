@@ -1,6 +1,7 @@
-import { TMessageStatus } from '../../model/types';
+import { memo } from 'react';
+import { TMessageStatus } from '../../model/types/schema';
 
-export const MessageStatus = ({ status }: { status?: TMessageStatus }) => {
+export const MessageStatus = memo(({ status }: { status?: TMessageStatus }) => {
     if (!status || status === 'PENDING') return null;
 
     const gray = 'var(--color-gray-500)';
@@ -57,4 +58,4 @@ export const MessageStatus = ({ status }: { status?: TMessageStatus }) => {
         default:
             return null;
     }
-};
+});

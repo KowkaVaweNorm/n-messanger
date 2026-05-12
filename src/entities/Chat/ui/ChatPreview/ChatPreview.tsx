@@ -4,8 +4,9 @@ import mockImage from '@/shared/assets/mock_image.webp';
 import cls from './ChatPreview.module.scss';
 import { Text } from '@/shared/ui/Text/Text';
 import clsx from 'clsx';
-import { TMessageStatus } from '../../model/types';
+import { TMessageStatus } from '../../model/types/schema';
 import { MessageStatus } from '../MessageStatus/MessageStatus';
+import { formatTime } from '../../model/lib/formatTime';
 
 type TProps = {
     name: string;
@@ -28,8 +29,9 @@ export const ChatPreview = (props: TProps) => {
         lastMessageStatus,
         isIndicate = true,
         lastMessage,
-        lastMessageDate = '15.10.24',
+        lastMessageDate = '"2000-00-00T00:00:00.000Z"',
     } = props;
+    const formattedTime = formatTime(lastMessageDate);
     return (
         <HStack
             gap="space_0_5"
@@ -49,14 +51,20 @@ export const ChatPreview = (props: TProps) => {
                         {name}
                     </Text>
                     <Text variant="body_small" color="accent-400">
-                        {lastMessageDate}
+                        {formattedTime}
                     </Text>
                 </HStack>
                 <HStack gap="space_0_25" max>
                     <Text variant="body_medium" color="accent-600" ellipsis>
                         {lastMessage}
                     </Text>
-                    {isTyping ? <Text color='accent-400' variant='body_small'>Typing...</Text> : <MessageStatus status={lastMessageStatus} />}
+                    {isTyping ? (
+                        <Text color="accent-400" variant="body_small">
+                            Typing...
+                        </Text>
+                    ) : (
+                        <MessageStatus status={lastMessageStatus} />
+                    )}
                 </HStack>
             </VStack>
         </HStack>

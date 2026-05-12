@@ -1,0 +1,68 @@
+// --- VARIABLES & RESET ---
+$bg-app: #f8fafc;
+$bg-panel: #ffffff;
+$border-color: #e2e8f0;
+$primary: #0f172a; // Deep Navy
+$text-main: #1e293b;
+$text-muted: #64748b;
+$success: #0d9488; // Teal
+$msg-out-bg: #0f172a;
+$msg-out-text: #ffffff;
+$msg-in-bg: #f1f5f9;
+
+.messagesArea {
+    flex: 1;
+    width: 100%;
+    padding: 25px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    background: #fff;
+}
+
+.message {
+    // max-width: 60%;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    position: relative;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+    p {
+        margin: 0;
+    }
+}
+
+.incoming {
+    align-self: flex-start;
+    background: $msg-in-bg;
+    color: $text-main;
+    border-bottom-left-radius: 2px;
+}
+
+.outgoing {
+    align-self: flex-end;
+    background: $msg-out-bg;
+    color: $msg-out-text;
+    border-bottom-right-radius: 2px;
+}
+
+// AGREEMENT STYLE
+.agreement {
+    border: 1px solid $success;
+    background: #f0fdfa;
+    color: #0f766e;
+
+    .agreementLabel {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: $success;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+    }
+}

@@ -23,3 +23,11 @@ export type OmitTyped<Obj extends object, Keys extends keyof Obj> = Omit<Obj, Ke
 export type HintedString<KnownValues extends string, AllowedTemplate extends string = string> =
     | (AllowedTemplate & {})
     | KnownValues;
+
+/**
+ * @example
+ * type UserId = Brand<string, "UserId">;
+    type ProductId = Brand<string, "ProductId">;
+ */
+export type Brand<T, B> = T & { [brand]: B };
+declare const brand: unique symbol;

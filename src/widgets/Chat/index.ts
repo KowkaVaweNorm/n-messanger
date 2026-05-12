@@ -1,1 +1,2 @@
-export { ChatPreviewList } from './ui/ChatPreviewList/ChatPreviewList';
+export { ChatWindow } from './ui/ChatWindow/ChatWindow';
+export { ChatList } from './ui/ChatList/ChatList';

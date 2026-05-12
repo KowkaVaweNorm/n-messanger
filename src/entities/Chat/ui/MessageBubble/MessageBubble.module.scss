@@ -1,0 +1,7 @@
+.msg {
+    overflow-wrap: break-word;
+    word-break: break-word;
+    white-space: pre-wrap;
+    transition: width 0.15s ease-out;
+    will-change: contents;
+}
